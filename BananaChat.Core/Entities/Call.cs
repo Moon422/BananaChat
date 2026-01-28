@@ -63,4 +63,64 @@ public class Call : BaseEntity
     public int DurationSeconds { get; set; }
 
     #endregion
+
+    #region Statistics Properties
+
+    /// <summary>
+    /// The number of participants in the call.
+    /// For one-to-one calls: typically 2.
+    /// For group calls: 2 or more.
+    /// </summary>
+    public int ParticipantCount { get; set; }
+
+    /// <summary>
+    /// The number of participants who accepted/joined the call.
+    /// </summary>
+    public int AcceptedParticipantCount { get; set; }
+
+    /// <summary>
+    /// The number of participants who declined the call.
+    /// </summary>
+    public int DeclinedParticipantCount { get; set; }
+
+    #endregion
+
+    #region Recording & Quality Properties
+
+    /// <summary>
+    /// Indicates if the call was recorded.
+    /// Important for compliance and reference purposes.
+    /// </summary>
+    public bool IsRecorded { get; set; }
+
+    /// <summary>
+    /// The URL where the call recording is stored.
+    /// Null if the call was not recorded or recording not yet saved.
+    /// </summary>
+    public string? RecordingUrl { get; set; }
+
+    /// <summary>
+    /// The quality of the call connection.
+    /// Examples: "excellent", "good", "fair", "poor"
+    /// Used for statistics and troubleshooting.
+    /// </summary>
+    public string? ConnectionQuality { get; set; }
+
+    /// <summary>
+    /// The average bitrate used during the call.
+    /// Useful for debugging and optimizing network usage.
+    /// </summary>
+    public int? AverageBitrate { get; set; }
+
+    #endregion
+
+    #region Additional Properties
+
+    /// <summary>
+    /// Notes or description about the call.
+    /// Can be added by participants after the call.
+    /// </summary>
+    public string? Notes { get; set; }
+
+    #endregion
 }
